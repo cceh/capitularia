@@ -30,9 +30,9 @@ use cceh\capitularia\lib;
         _paq.push (['enableLinkTracking']);
 
         (function () {
-            var u = '//webstats.cceh.uni-koeln.de/';
+            var u = '//webstats.dh.uni-koeln.de/';
             _paq.push (['setTrackerUrl', u + 'matomo.php']);
-            _paq.push (['setSiteId', 14]);
+            _paq.push (['setSiteId', 42]);
 
             var d = document;
             var g = d.createElement ('script');
