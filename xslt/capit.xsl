@@ -174,7 +174,7 @@ Target: capits $(CACHE_DIR)/capits/iv/ldf/%.html
       </xsl:when>
       <xsl:otherwise>
         <div>
-          <h4 id="titles">[:de]Titel[:en]Captions[:]</h4>
+          <h4 id="titles">[:de]Titel[:en]Title[:]</h4>
           <table>
             <tbody>
               <xsl:apply-templates select="node()"/>
@@ -206,6 +206,11 @@ Target: capits $(CACHE_DIR)/capits/iv/ldf/%.html
       <xsl:variable name="preposition">
         <xsl:choose>
           <xsl:when test="parent::*[@type='newEdition']">[:de]von[:en]by[:]</xsl:when>
+          <xsl:when test="(parent::*[@type='titles' or @type='date']) and
+               (parent::*/preceding-sibling::head[starts-with(@corresp, 'IV')] or
+                parent::*/following-sibling::head[starts-with(@corresp, 'IV')])">
+            <!-- no preposition -->
+          </xsl:when>          
           <xsl:otherwise>[:de]bei[:en]by[:]</xsl:otherwise>
         </xsl:choose>
       </xsl:variable>
